@@ -12,7 +12,7 @@ import ProfilePage from "./pages/Profile";
 import MembershipPage from "./pages/Membership";
 import ConnectPage from "./pages/Connect";
 import NotFound from "./pages/NotFound";
-
+// testing github desktop
 const queryClient = new QueryClient();
 
 const App = () => (
