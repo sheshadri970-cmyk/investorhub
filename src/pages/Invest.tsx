@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, TrendingUp, Download, ArrowRight, Activity, Target, BarChart3 } from 'lucide-react';
 import EmberParticles from '@/components/EmberParticles';
+import { staggerContainer, staggerItem, slideUp, cardHover, imageZoom, stickyReveal, galleryItem } from '@/animations/variants';
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
 
 const hubs = [
@@ -174,14 +175,19 @@ const InvestPage = () => {
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 py-16">
         {/* Header */}
-        <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-16">
-          <span className="font-rajdhani text-primary tracking-widest uppercase text-sm">Interactive Energy Map</span>
-          <h1 className="font-orbitron text-4xl md:text-6xl font-bold text-foreground mt-3 mb-4">
-            Investment <span className="text-gradient-fire">Universe</span>
-          </h1>
-          <p className="font-inter text-muted-foreground max-w-xl mx-auto">
+        <motion.div 
+          initial="hidden"
+          animate="visible"
+          variants={staggerContainer}
+          className="text-center mb-16"
+        >
+          <motion.span variants={staggerItem} className="font-rajdhani tracking-widest uppercase text-sm" style={{ color: 'hsl(180, 85%, 55%)' }}>Interactive Energy Map</motion.span>
+          <motion.h1 variants={staggerItem} className="font-orbitron text-4xl md:text-6xl font-bold text-foreground mt-3 mb-4">
+            Investment <span className="text-gradient-cyan">Universe</span>
+          </motion.h1>
+          <motion.p variants={staggerItem} className="font-inter text-muted-foreground max-w-xl mx-auto">
             Click any energy hub to explore portfolio companies and investment opportunities.
-          </p>
+          </motion.p>
         </motion.div>
 
         {/* Energy Map */}
@@ -189,7 +195,7 @@ const InvestPage = () => {
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.3 }}
-          className="relative glass-panel-warm rounded-2xl overflow-hidden"
+          className="relative glass-panel-cyan rounded-2xl overflow-hidden"
           style={{ height: '560px' }}
         >
           {/* SVG Energy Lines */}
@@ -289,7 +295,7 @@ const InvestPage = () => {
                 </div>
                 {/* Label */}
                 <div
-                  className="absolute top-full mt-2 left-1/2 -translate-x-1/2 whitespace-nowrap glass-panel-warm rounded-lg px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity"
+                  className="absolute top-full mt-2 left-1/2 -translate-x-1/2 whitespace-nowrap glass-panel-cyan rounded-lg px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity"
                   style={{ minWidth: '120px', textAlign: 'center' }}
                 >
                   <span className="font-rajdhani text-[10px] text-foreground">{hub.label}</span>
@@ -313,7 +319,7 @@ const InvestPage = () => {
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={{ opacity: 1, scale: 1 }}
                     onClick={() => setSelectedCompany(company)}
-                    className="glass-panel-warm px-4 py-2 rounded-full font-rajdhani text-sm text-foreground hover:text-primary transition-colors cursor-pointer"
+                    className="glass-panel-cyan px-4 py-2 rounded-full font-rajdhani text-sm text-foreground hover:text-primary transition-colors cursor-pointer"
                     style={{ border: '1px solid hsla(24, 95%, 53%, 0.3)' }}
                     whileHover={{ scale: 1.05, borderColor: 'hsla(24, 95%, 53%, 0.7)' }}
                   >
@@ -335,23 +341,40 @@ const InvestPage = () => {
         </motion.div>
 
         {/* All Companies Grid */}
-        <div className="mt-12">
-          <h2 className="font-orbitron text-2xl font-bold text-foreground mb-6">
-            Portfolio <span className="text-gradient-fire">Companies</span>
-          </h2>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
+        <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}>
+          <motion.h2 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="font-orbitron text-2xl font-bold text-foreground mb-6"
+          >
+            Portfolio <span className="text-gradient-cyan">Companies</span>
+          </motion.h2>
+          <motion.div 
+            className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3"
+            initial="hidden"
+            whileInView="visible"
+            variants={staggerContainer}
+            viewport={{ once: true, margin: "-100px" }}
+          >
             {Object.keys(companiesData).map((company, i) => (
               <motion.button
                 key={company}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.05 }}
+                variants={staggerItem}
+                initial={{ opacity: 0, y: 20, scale: 0.9 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ delay: i * 0.05, duration: 0.5 }}
                 onClick={() => setSelectedCompany(company)}
-                className="glass-panel-warm rounded-xl p-4 text-left group cursor-pointer hover:border-primary/50 transition-all"
-                whileHover={{ y: -4 }}
-                style={{ border: '1px solid hsla(24, 95%, 53%, 0.15)' }}
+                className="glass-panel-cyan rounded-xl p-4 text-left group cursor-pointer hover:border-primary/50 transition-all hover-lift glow-on-scroll"
+                whileHover={{ y: -8, scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                style={{ border: '1px solid hsla(180, 85%, 55%, 0.2)' }}
               >
-                <div className="w-6 h-6 rounded-full bg-gradient-fire mb-3 opacity-80" />
+                <motion.div 
+                  className="w-6 h-6 rounded-full bg-gradient-cyan mb-3 opacity-90"
+                  whileHover={{ scale: 1.3, rotate: 180 }}
+                  transition={{ duration: 0.6 }}
+                />
                 <p className="font-rajdhani text-sm font-600 text-foreground group-hover:text-primary transition-colors leading-snug">
                   {company}
                 </p>
@@ -360,8 +383,8 @@ const InvestPage = () => {
                 </p>
               </motion.button>
             ))}
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </div>
 
       {/* Company Detail Panel */}
@@ -393,81 +416,129 @@ const InvestPage = () => {
             >
               <div className="p-8">
                 {/* Close */}
-                <div className="flex items-center justify-between mb-8">
+                <motion.div 
+                  initial={{ opacity: 0, y: -20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="flex items-center justify-between mb-8"
+                >
                   <div>
                     <span className="font-rajdhani text-xs tracking-widest uppercase text-primary">Company Detail</span>
                     <h2 className="font-orbitron text-2xl font-bold text-foreground mt-1">{selectedCompany}</h2>
                   </div>
-                  <button
+                  <motion.button
                     onClick={() => setSelectedCompany(null)}
-                    className="w-10 h-10 rounded-full glass-panel-warm flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
+                    whileHover={{ scale: 1.1, rotate: 90 }}
+                    whileTap={{ scale: 0.9 }}
+                    className="w-10 h-10 rounded-full glass-panel-cyan flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
                   >
                     <X size={18} />
-                  </button>
-                </div>
+                  </motion.button>
+                </motion.div>
 
                 {/* Overview */}
-                <div className="glass-panel-warm rounded-xl p-5 mb-5">
+                <motion.div 
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.1 }}
+                  className="glass-panel-cyan rounded-xl p-5 mb-5"
+                >
                   <p className="font-inter text-sm text-muted-foreground leading-relaxed">
                     {companiesData[selectedCompany].overview}
                   </p>
-                </div>
+                </motion.div>
 
                 {/* Metrics Row */}
-                <div className="grid grid-cols-2 gap-4 mb-5">
+                <motion.div 
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.2 }}
+                  className="grid grid-cols-2 gap-4 mb-5"
+                >
                   {/* Funding */}
-                  <div className="glass-panel-warm rounded-xl p-5 text-center">
+                  <motion.div 
+                    className="glass-panel-cyan rounded-xl p-5 text-center group cursor-pointer"
+                    whileHover={{ y: -4, scale: 1.05 }}
+                  >
                     <span className="font-rajdhani text-xs tracking-widest uppercase text-muted-foreground block mb-2">Funding Required</span>
-                    <div className="font-orbitron text-2xl font-bold text-gradient-fire">
+                    <motion.div 
+                      className="font-orbitron text-2xl font-bold text-gradient-cyan"
+                      animate={{ y: [0, -2, 0] }}
+                      transition={{ duration: 2, repeat: Infinity }}
+                    >
                       <AnimatedCounter target={companiesData[selectedCompany].funding} prefix="$" />
-                    </div>
-                  </div>
+                    </motion.div>
+                  </motion.div>
                   {/* Equity */}
-                  <div className="glass-panel-warm rounded-xl p-5 text-center">
+                  <motion.div 
+                    className="glass-panel-cyan rounded-xl p-5 text-center group cursor-pointer"
+                    whileHover={{ y: -4, scale: 1.05 }}
+                  >
                     <span className="font-rajdhani text-xs tracking-widest uppercase text-muted-foreground block mb-2">Equity Offered</span>
                     <div className="relative w-16 h-16 mx-auto">
-                      <svg className="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
+                      <motion.svg 
+                        className="w-16 h-16 -rotate-90" 
+                        viewBox="0 0 64 64"
+                        animate={{ rotate: -90 }}
+                      >
                         <circle cx="32" cy="32" r="26" fill="none" stroke="hsla(24,95%,53%,0.15)" strokeWidth="6" />
-                        <circle
+                        <motion.circle
                           cx="32" cy="32" r="26" fill="none"
                           stroke="url(#progressGrad)" strokeWidth="6"
                           strokeDasharray={`${2 * Math.PI * 26}`}
                           strokeDashoffset={`${2 * Math.PI * 26 * (1 - companiesData[selectedCompany].equity / 100)}`}
                           strokeLinecap="round"
+                          animate={{ strokeDashoffset: 0 }}
+                          transition={{ duration: 1.5, delay: 0.3 }}
                         />
                         <defs>
                           <linearGradient id="progressGrad" x1="0" y1="0" x2="1" y2="0">
                             <stop offset="0%" stopColor="#DC2626" /><stop offset="100%" stopColor="#F97316" />
                           </linearGradient>
                         </defs>
-                      </svg>
+                      </motion.svg>
                       <div className="absolute inset-0 flex items-center justify-center">
                         <span className="font-orbitron text-sm font-bold text-primary">{companiesData[selectedCompany].equity}%</span>
                       </div>
                     </div>
-                  </div>
-                </div>
+                  </motion.div>
+                </motion.div>
 
                 {/* Market & Revenue */}
-                <div className="space-y-3 mb-5">
-                  <div className="glass-panel-warm rounded-xl p-4">
+                <motion.div 
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.3 }}
+                  className="space-y-3 mb-5"
+                >
+                  <motion.div 
+                    className="glass-panel-cyan rounded-xl p-4 group cursor-pointer"
+                    whileHover={{ x: 4 }}
+                  >
                     <div className="flex items-center gap-2 mb-1">
                       <Target size={14} className="text-primary" />
                       <span className="font-rajdhani text-xs tracking-widest uppercase text-muted-foreground">Market Opportunity</span>
                     </div>
                     <p className="font-inter text-sm text-foreground">{companiesData[selectedCompany].market}</p>
-                  </div>
-                  <div className="glass-panel-warm rounded-xl p-4">
+                  </motion.div>
+                  <motion.div 
+                    className="glass-panel-cyan rounded-xl p-4 group cursor-pointer"
+                    whileHover={{ x: 4 }}
+                  >
                     <div className="flex items-center gap-2 mb-1">
                       <BarChart3 size={14} className="text-primary" />
                       <span className="font-rajdhani text-xs tracking-widest uppercase text-muted-foreground">Revenue Model</span>
                     </div>
                     <p className="font-inter text-sm text-foreground">{companiesData[selectedCompany].revenue}</p>
-                  </div>
-                </div>
+                  </motion.div>
+                </motion.div>
 
                 {/* Risk Indicator */}
-                <div className="glass-panel-warm rounded-xl p-4 mb-5">
+                <motion.div 
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.4 }}
+                  className="glass-panel-cyan rounded-xl p-4 mb-5"
+                >
                   <div className="flex items-center justify-between mb-2">
                     <span className="font-rajdhani text-xs tracking-widest uppercase text-muted-foreground">Risk Indicator</span>
                     <span className="font-rajdhani text-sm font-bold text-primary">{companiesData[selectedCompany].risk}%</span>
@@ -478,13 +549,18 @@ const InvestPage = () => {
                       style={{ background: 'linear-gradient(90deg, #10b981, #F97316, #DC2626)' }}
                       initial={{ width: 0 }}
                       animate={{ width: `${companiesData[selectedCompany].risk}%` }}
-                      transition={{ duration: 1, delay: 0.3 }}
+                      transition={{ duration: 1, delay: 0.5 }}
                     />
                   </div>
-                </div>
+                </motion.div>
 
                 {/* Growth Chart */}
-                <div className="glass-panel-warm rounded-xl p-4 mb-6">
+                <motion.div 
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.5 }}
+                  className="glass-panel-cyan rounded-xl p-4 mb-6"
+                >
                   <span className="font-rajdhani text-xs tracking-widest uppercase text-muted-foreground block mb-3">Growth Projection</span>
                   <ResponsiveContainer width="100%" height={120}>
                     <LineChart data={companiesData[selectedCompany].growth}>
@@ -498,19 +574,32 @@ const InvestPage = () => {
                       <Line type="monotone" dataKey="value" stroke="#F97316" strokeWidth={2} dot={{ fill: '#F97316', r: 3 }} />
                     </LineChart>
                   </ResponsiveContainer>
-                </div>
+                </motion.div>
 
                 {/* Action Buttons */}
-                <div className="flex flex-col gap-3">
-                  <button className="btn-fire w-full py-4 rounded-xl font-rajdhani tracking-widest uppercase text-white flex items-center justify-center gap-2">
+                <motion.div 
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.6 }}
+                  className="flex flex-col gap-3"
+                >
+                  <motion.button 
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="btn-cyan w-full py-4 rounded-xl font-rajdhani tracking-widest uppercase text-white flex items-center justify-center gap-2"
+                  >
                     <span>Invest Now</span>
                     <ArrowRight size={16} />
-                  </button>
-                  <button className="btn-fire-outline w-full py-3 rounded-xl flex items-center justify-center gap-2">
+                  </motion.button>
+                  <motion.button 
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="btn-cyan-outline w-full py-3 rounded-xl flex items-center justify-center gap-2"
+                  >
                     <Download size={14} />
                     Download Pitch Deck
-                  </button>
-                </div>
+                  </motion.button>
+                </motion.div>
               </div>
             </motion.div>
           </>

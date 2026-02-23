@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MapPin, Calendar, Users, ChevronRight, X } from 'lucide-react';
 import EmberParticles from '@/components/EmberParticles';
+import { staggerContainer, staggerItem, slideUp, pulse } from '@/animations/variants';
 
 const events = [
   {
@@ -69,14 +70,19 @@ const EventsPage = () => {
       <EmberParticles />
       <div className="relative z-10 max-w-7xl mx-auto px-6 py-20">
         {/* Header */}
-        <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-20">
-          <span className="font-rajdhani text-primary tracking-widest uppercase text-sm">Live Events & Summits</span>
-          <h1 className="font-orbitron text-4xl md:text-6xl font-bold text-foreground mt-3 mb-4">
-            Energy <span className="text-gradient-fire">Timeline</span>
-          </h1>
-          <p className="font-inter text-muted-foreground max-w-xl mx-auto">
+        <motion.div 
+          initial="hidden"
+          animate="visible"
+          variants={staggerContainer}
+          className="text-center mb-20"
+        >
+          <motion.span variants={staggerItem} className="font-rajdhani tracking-widest uppercase text-sm inline-block px-4 py-2 rounded-full" style={{ background: 'hsla(220, 85%, 55%, 0.1)', color: 'hsl(220, 85%, 65%)' }}>📅 Live Events & Summits</motion.span>
+          <motion.h1 variants={staggerItem} className="font-orbitron text-4xl md:text-6xl font-bold text-foreground mt-6 mb-4">
+            Energy <span className="text-gradient-sapphire">Timeline</span>
+          </motion.h1>
+          <motion.p variants={staggerItem} className="font-inter text-muted-foreground max-w-xl mx-auto text-lg">
             Global investment gatherings where capital meets vision. Secure your seat at the most exclusive tables.
-          </p>
+          </motion.p>
         </motion.div>
 
         {/* Desktop Timeline */}
@@ -121,7 +127,7 @@ const EventsPage = () => {
 
                 {/* Event Card */}
                 <motion.div
-                  className="glass-panel-warm rounded-xl p-4 text-center cursor-pointer w-full"
+                  className="glass-panel-sapphire rounded-xl p-4 text-center cursor-pointer w-full"
                   style={{ border: `1px solid ${event.color}33` }}
                   whileHover={{ y: -4, borderColor: `${event.color}66` }}
                   onClick={() => setActiveEvent(activeEvent === event.id ? null : event.id)}
@@ -153,8 +159,8 @@ const EventsPage = () => {
               {/* Event Row */}
               <motion.button
                 onClick={() => setActiveEvent(activeEvent === event.id ? null : event.id)}
-                className="w-full glass-panel-warm rounded-xl p-5 flex items-center gap-5 text-left group cursor-pointer"
-                style={{ border: `1px solid ${activeEvent === event.id ? event.color + '55' : 'hsla(24,95%,53%,0.12)'}` }}
+                className="w-full glass-panel-sapphire rounded-xl p-5 flex items-center gap-5 text-left group cursor-pointer"
+                style={{ border: `1px solid ${activeEvent === event.id ? event.color + '55' : 'hsla(220,85%,55%,0.12)'}` }}
                 whileHover={{ borderColor: `${event.color}44` }}
               >
                 {/* Node */}
@@ -200,7 +206,7 @@ const EventsPage = () => {
                     className="overflow-hidden"
                   >
                     <div
-                      className="glass-panel-warm rounded-xl p-6 mt-2 ml-0 md:ml-17"
+                      className="glass-panel-sapphire rounded-xl p-6 mt-2 ml-0 md:ml-17"
                       style={{ border: `1px solid ${event.color}33` }}
                     >
                       <p className="font-inter text-sm text-muted-foreground mb-5 leading-relaxed">
@@ -223,11 +229,11 @@ const EventsPage = () => {
                       </div>
                       <div className="flex flex-col sm:flex-row gap-3">
                         <button
-                          className="btn-fire flex-1 py-3 rounded-xl font-rajdhani tracking-widest uppercase text-white text-sm"
+                          className="btn-sapphire flex-1 py-3 rounded-xl font-rajdhani tracking-widest uppercase text-white text-sm"
                         >
                           <span>Register Now</span>
                         </button>
-                        <button className="btn-fire-outline flex-1 py-3 rounded-xl text-sm">
+                        <button className="btn-sapphire-outline flex-1 py-3 rounded-xl text-sm">
                           Learn More
                         </button>
                       </div>

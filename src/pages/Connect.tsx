@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Mail, Phone, Globe, ChevronDown, CheckCircle, Send } from 'lucide-react';
 import EmberParticles from '@/components/EmberParticles';
+import { slideInLeft, slideInRight, staggerContainer, expandHeight, staggerItem } from '@/animations/variants';
 
 const faqs = [
   {
@@ -46,14 +47,14 @@ const ConnectPage = () => {
 
   const inputStyle = {
     background: 'hsla(0, 15%, 10%, 0.8)',
-    border: '1px solid hsla(24, 95%, 53%, 0.15)',
+    border: '1px solid hsla(260, 80%, 55%, 0.15)',
   };
   const inputFocus = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    e.target.style.border = '1px solid hsla(24, 95%, 53%, 0.5)';
-    e.target.style.boxShadow = '0 0 15px hsla(24, 95%, 53%, 0.1)';
+    e.target.style.border = '1px solid hsla(260, 80%, 55%, 0.5)';
+    e.target.style.boxShadow = '0 0 15px hsla(260, 80%, 55%, 0.1)';
   };
   const inputBlur = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    e.target.style.border = '1px solid hsla(24, 95%, 53%, 0.15)';
+    e.target.style.border = '1px solid hsla(260, 80%, 55%, 0.15)';
     e.target.style.boxShadow = 'none';
   };
 
@@ -62,69 +63,69 @@ const ConnectPage = () => {
       <EmberParticles />
       <div className="relative z-10 max-w-6xl mx-auto px-6 py-20">
         {/* Header */}
-        <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-16">
-          <span className="font-rajdhani text-primary tracking-widest uppercase text-sm">Get in Touch</span>
-          <h1 className="font-orbitron text-4xl md:text-6xl font-bold text-foreground mt-3 mb-4">
-            Connect to the <span className="text-gradient-fire">Nexus</span>
-          </h1>
-          <p className="font-inter text-muted-foreground max-w-xl mx-auto">
+        <motion.div 
+          initial="hidden"
+          animate="visible"
+          variants={staggerContainer}
+          className="text-center mb-16"
+        >
+          <motion.span variants={staggerItem} className="font-rajdhani tracking-widest uppercase text-sm inline-block px-4 py-2 rounded-full" style={{ background: 'hsla(260, 80%, 55%, 0.1)', color: 'hsl(260, 80%, 65%)' }}>📧 Get in Touch</motion.span>
+          <motion.h1 variants={staggerItem} className="font-orbitron text-4xl md:text-6xl font-bold text-foreground mt-6 mb-4">
+            Connect to the <span className="text-gradient-amethyst">Nexus</span>
+          </motion.h1>
+          <motion.p variants={staggerItem} className="font-inter text-muted-foreground max-w-xl mx-auto text-lg">
             Our concierge team is available 24/7 for investment inquiries, partnership discussions, and venture submissions.
-          </p>
+          </motion.p>
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-10 mb-20">
           {/* Contact Info */}
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.2 }}
+            initial="hidden"
+            animate="visible"
+            variants={slideInLeft}
             className="lg:col-span-2 space-y-5"
           >
-            <div className="glass-panel-warm rounded-2xl p-6">
-              <div className="w-10 h-10 rounded-lg bg-gradient-fire flex items-center justify-center mb-4">
-                <Mail size={18} className="text-white" />
-              </div>
-              <h3 className="font-rajdhani text-sm tracking-widest uppercase text-muted-foreground mb-1">General Inquiries</h3>
-              <a href="mailto:info@harleyconcierge.com" className="font-inter text-foreground hover:text-primary transition-colors block">
-                info@harleyconcierge.com
-              </a>
-            </div>
-
-            <div className="glass-panel-warm rounded-2xl p-6">
-              <div className="w-10 h-10 rounded-lg bg-gradient-fire flex items-center justify-center mb-4">
-                <Phone size={18} className="text-white" />
-              </div>
-              <h3 className="font-rajdhani text-sm tracking-widest uppercase text-muted-foreground mb-1">Helpdesk Support</h3>
-              <a href="mailto:helpdesk@harleyconcierge.com" className="font-inter text-foreground hover:text-primary transition-colors block">
-                helpdesk@harleyconcierge.com
-              </a>
-            </div>
-
-            <div className="glass-panel-warm rounded-2xl p-6">
-              <div className="w-10 h-10 rounded-lg bg-gradient-fire flex items-center justify-center mb-4">
-                <Globe size={18} className="text-white" />
-              </div>
-              <h3 className="font-rajdhani text-sm tracking-widest uppercase text-muted-foreground mb-2">Global Offices</h3>
-              <div className="space-y-1">
-                {['Dubai · Singapore · London · Mumbai · Monaco'].map(loc => (
-                  <p key={loc} className="font-inter text-sm text-foreground/70">{loc}</p>
-                ))}
-              </div>
-            </div>
+            {[
+              { icon: Mail, title: 'General Inquiries', email: 'info@harleyconcierge.com' },
+              { icon: Phone, title: 'Helpdesk Support', email: 'helpdesk@harleyconcierge.com' },
+              { icon: Globe, title: 'Global Offices', email: 'Dubai · Singapore · London · Mumbai · Monaco' }
+            ].map((contact, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 + idx * 0.1 }}
+                whileHover={{ scale: 1.05, y: -4 }}
+                className="glass-panel-amethyst rounded-2xl p-6 group cursor-pointer"
+              >
+                <motion.div 
+                  className="w-10 h-10 rounded-lg bg-gradient-amethyst flex items-center justify-center mb-4"
+                  whileHover={{ rotate: 360, scale: 1.1 }}
+                  transition={{ duration: 0.6 }}
+                >
+                  <contact.icon size={18} className="text-white" />
+                </motion.div>
+                <h3 className="font-rajdhani text-sm tracking-widest uppercase text-muted-foreground mb-1">{contact.title}</h3>
+                <a href={contact.title === 'Global Offices' ? '#' : `mailto:${contact.email}`} className="font-inter text-foreground hover:text-primary transition-colors block group-hover:font-bold">
+                  {contact.email}
+                </a>
+              </motion.div>
+            ))}
           </motion.div>
 
           {/* Contact Form */}
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.3 }}
+            initial="hidden"
+            animate="visible"
+            variants={slideInRight}
             className="lg:col-span-3"
           >
             {submitted ? (
-              <div className="glass-panel-warm rounded-2xl p-12 h-full flex flex-col items-center justify-center text-center">
+              <div className="glass-panel-amethyst rounded-2xl p-12 h-full flex flex-col items-center justify-center text-center">
                 <div
-                  className="w-16 h-16 rounded-full bg-gradient-fire flex items-center justify-center mb-5"
-                  style={{ boxShadow: '0 0 30px hsla(24, 95%, 53%, 0.4)' }}
+                  className="w-16 h-16 rounded-full bg-gradient-amethyst flex items-center justify-center mb-5"
+                  style={{ boxShadow: '0 0 30px hsla(260, 80%, 55%, 0.4)' }}
                 >
                   <CheckCircle size={32} className="text-white" />
                 </div>
@@ -132,25 +133,25 @@ const ConnectPage = () => {
                 <p className="font-inter text-muted-foreground mb-6 max-w-sm">
                   Thank you for reaching out. Our concierge team will respond within 24 hours.
                 </p>
-                <button onClick={() => setSubmitted(false)} className="btn-fire-outline px-6 py-3 rounded-lg">
+                <button onClick={() => setSubmitted(false)} className="btn-amethyst-outline px-6 py-3 rounded-lg">
                   Send Another
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="glass-panel-warm rounded-2xl p-8 space-y-5">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div>
+              <form onSubmit={handleSubmit} className="glass-panel-amethyst rounded-2xl p-8 space-y-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
                     <label className="font-rajdhani text-xs tracking-widest uppercase text-muted-foreground block mb-2">Name</label>
                     <input
                       name="name" value={form.name} onChange={handleChange} required
                       placeholder="Your name"
-                      className="w-full px-4 py-3 rounded-lg font-inter text-sm text-foreground placeholder-muted-foreground outline-none transition-all"
+                      className="w-full px-4 py-3 rounded-lg font-inter text-sm text-foreground placeholder-muted-foreground outline-none transition-all group-hover:border-primary/50"
                       style={inputStyle}
                       onFocus={inputFocus}
                       onBlur={inputBlur}
                     />
-                  </div>
-                  <div>
+                  </motion.div>
+                  <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}>
                     <label className="font-rajdhani text-xs tracking-widest uppercase text-muted-foreground block mb-2">Email</label>
                     <input
                       name="email" value={form.email} onChange={handleChange} required type="email"
@@ -160,9 +161,9 @@ const ConnectPage = () => {
                       onFocus={inputFocus}
                       onBlur={inputBlur}
                     />
-                  </div>
+                  </motion.div>
                 </div>
-                <div>
+                <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
                   <label className="font-rajdhani text-xs tracking-widest uppercase text-muted-foreground block mb-2">Subject</label>
                   <input
                     name="subject" value={form.subject} onChange={handleChange}
@@ -172,8 +173,8 @@ const ConnectPage = () => {
                     onFocus={inputFocus}
                     onBlur={inputBlur}
                   />
-                </div>
-                <div>
+                </motion.div>
+                <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45 }}>
                   <label className="font-rajdhani text-xs tracking-widest uppercase text-muted-foreground block mb-2">Message</label>
                   <textarea
                     name="message" value={form.message} onChange={handleChange} required
@@ -184,12 +185,15 @@ const ConnectPage = () => {
                     onFocus={inputFocus}
                     onBlur={inputBlur}
                   />
-                </div>
+                </motion.div>
                 <motion.button
                   type="submit"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.5 }}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className="btn-fire w-full py-4 rounded-xl font-rajdhani tracking-widest uppercase text-white flex items-center justify-center gap-2"
+                  className="btn-amethyst w-full py-4 rounded-xl font-rajdhani tracking-widest uppercase text-white flex items-center justify-center gap-2"
                 >
                   <span>Send Message</span>
                   <Send size={16} />
@@ -200,44 +204,62 @@ const ConnectPage = () => {
         </div>
 
         {/* FAQ Section */}
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-          <h2 className="font-orbitron text-2xl font-bold text-foreground mb-8 text-center">
-            Frequently <span className="text-gradient-fire">Asked Questions</span>
-          </h2>
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          <motion.h2 
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            className="font-orbitron text-3xl font-bold text-foreground mb-10 text-center"
+          >
+            Frequently <span className="text-gradient-amethyst">Asked Questions</span>
+          </motion.h2>
           <div className="space-y-3 max-w-3xl mx-auto">
             {faqs.map((faq, i) => (
               <motion.div
                 key={i}
-                className="glass-panel-warm rounded-xl overflow-hidden"
-                style={{ border: `1px solid ${openFaq === i ? 'hsla(24,95%,53%,0.3)' : 'hsla(24,95%,53%,0.1)'}` }}
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.05 }}
+                className="glass-panel-amethyst rounded-xl overflow-hidden group"
+                style={{ border: `1px solid ${openFaq === i ? 'hsla(260,80%,55%,0.3)' : 'hsla(260,80%,55%,0.1)'}` }}
               >
-                <button
+                <motion.button
                   onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                  className="w-full px-6 py-5 flex items-center justify-between text-left"
+                  whileHover={{ backgroundColor: 'rgba(168, 85, 247, 0.03)' }}
+                  className="w-full px-6 py-5 flex items-center justify-between text-left transition-colors"
                 >
-                  <span className="font-rajdhani text-base font-bold text-foreground pr-4">{faq.q}</span>
+                  <span className="font-rajdhani text-base font-bold text-foreground pr-4 group-hover:text-primary transition-colors">{faq.q}</span>
                   <motion.div
-                    animate={{ rotate: openFaq === i ? 180 : 0 }}
+                    animate={{ rotate: openFaq === i ? 180 : 0, scale: openFaq === i ? 1.2 : 1 }}
                     transition={{ duration: 0.3 }}
                     className="flex-shrink-0"
                   >
                     <ChevronDown size={18} className={openFaq === i ? 'text-primary' : 'text-muted-foreground'} />
                   </motion.div>
-                </button>
+                </motion.button>
                 <AnimatePresence>
                   {openFaq === i && (
                     <motion.div
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3 }}
+                      transition={{ duration: 0.4 }}
                     >
-                      <div
-                        className="px-6 pb-5 font-inter text-sm text-muted-foreground leading-relaxed"
-                        style={{ borderTop: '1px solid hsla(24,95%,53%,0.1)' }}
+                      <motion.div
+                        className="px-6 pb-5 font-inter text-sm text-muted-foreground leading-relaxed group-hover:text-foreground/80 transition-colors"
+                        style={{ borderTop: '1px solid hsla(260,80%,55%,0.1)' }}
+                        initial={{ opacity: 0, y: -10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -10 }}
                       >
                         <div className="pt-4">{faq.a}</div>
-                      </div>
+                      </motion.div>
                     </motion.div>
                   )}
                 </AnimatePresence>
